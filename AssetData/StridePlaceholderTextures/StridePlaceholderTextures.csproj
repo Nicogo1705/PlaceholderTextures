@@ -11,7 +11,7 @@
   <!-- Reusable placeholder/debug texture pack. The Stride version is detected from the Stride.* PackageReference. -->
   <ItemGroup>
     <PackageReference Include="Stride.Engine" Version="4.4.0-beta5" />
-    <PackageReference Include="Stride.Core.Assets.CompilerApp" Version="4.3.0.2507" IncludeAssets="build;buildTransitive" />
+    <PackageReference Include="Stride.AssetCompiler" Version="4.4.0-beta5" IncludeAssets="build;buildTransitive" />
   </ItemGroup>
 
 </Project>
