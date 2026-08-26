@@ -37,22 +37,25 @@ namespace Demo
         //
         // The library package "StridePlaceholderTextures.sdpkg" declares its asset-folder root as
         // "Assets" (AssetFolders: !dir Assets). Every .sdtex lives directly under that Assets/
-        // folder, so each texture's Content URL is simply its file name WITHOUT extension.
+        // folder, so each texture's Content URL is its file name without extension -- prefixed by
+        // the package it comes from. The bare name only resolves inside the package that owns the
+        // asset; from a project that merely references the pack it silently fails to load, which
+        // leaves this demo with an empty scene.
         //
         // Adjust this array if you add / remove / rename textures in the pack.
         // =====================================================================================
         private static readonly string[] TextureUrls =
         {
-            "Black",
-            "Checker",
-            "Error",
-            "Grey",
-            "Grid",
-            "Missing",
-            "Normal",
-            "Undefined",
-            "UVGrid",
-            "White",
+            "/StridePlaceholderTextures/Black",
+            "/StridePlaceholderTextures/Checker",
+            "/StridePlaceholderTextures/Error",
+            "/StridePlaceholderTextures/Grey",
+            "/StridePlaceholderTextures/Grid",
+            "/StridePlaceholderTextures/Missing",
+            "/StridePlaceholderTextures/Normal",
+            "/StridePlaceholderTextures/Undefined",
+            "/StridePlaceholderTextures/UVGrid",
+            "/StridePlaceholderTextures/White",
         };
 
         private readonly List<Entity> quads = new List<Entity>();

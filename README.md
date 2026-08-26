@@ -27,14 +27,27 @@ Reference the pack, then drop a texture onto a sprite, UI image or material in G
 one in code by its name:
 
 ```csharp
-var missing = Content.Load<Texture>("Missing");   // Checker, Error, UVGrid, Normal, White…
+var missing = Content.Load<Texture>("/StridePlaceholderTextures/Missing");   // Checker, Error, UVGrid, Normal, White…
 ```
+
+The package name is part of the URL. A bare `"Missing"` only resolves inside the package that
+owns the asset; from a project that references the pack it fails to load.
 
 ## Demo
 
-Open `StridePlaceholderTextures.sln`, set **Demo.Windows** as the startup project and run — every
-pattern is shown on a grid of textured quads.
+```bash
+cd Demo
+dotnet run
+```
 
+Every pattern is shown on a grid of textured quads.
+
+One project, three operating systems: Stride picks Direct3D 11 or Vulkan from the machine that
+builds it. From the store it is one click — the app's play button, or:
+
+```bash
+strideassetstore demo com.nicogo.placeholder-textures
+```
 ## License
 
 MIT. See [LICENSE.md](LICENSE.md).
